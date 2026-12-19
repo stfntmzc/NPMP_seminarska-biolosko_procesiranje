@@ -1,0 +1,28 @@
+task_id: xor
+name: "Vrata XOR"
+difficulty: 2
+kind: combinational
+prompt_lang: en
+inputs:  [A, B]
+outputs: [Y]
+prompt: >
+  Build a model of a gene regulatory network that implements a logical XOR
+  gate. The inputs are species A and B and the output is species Y, so that Y
+  = A XOR B. The inputs must be declared as boundary (constant) species,
+  written with a leading $ in Antimony (for example $A), because the test
+  harness sets their concentrations directly. Every output must be a floating
+  species with an explicit degradation reaction. Use kinetic parameters within
+  realistic ranges. Return only the Antimony model, in a single ```antimony
+  code block.
+# Pravilnostna tabela je zgenerirana s scripts/gen_tasks.py (ne urejaj ročno).
+truth_table:
+  - {A: 0, B: 0, Y: 0}
+  - {A: 0, B: 1, Y: 1}
+  - {A: 1, B: 0, Y: 1}
+  - {A: 1, B: 1, Y: 0}
+canonical_solution: reference/xor.ant
+simulation:
+  t_end: 50        # h -- dovolj dolgo za ustalitev vseh stopenj vezja
+  n_points: 200
+  input_high: 100       # nM -- logična 1 na vhodu
+  input_low: 0          # nM -- logična 0 na vhodu

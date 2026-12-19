@@ -1,0 +1,25 @@
+task_id: not
+name: "Vrata NOT"
+difficulty: 1
+kind: combinational
+prompt_lang: en
+inputs:  [A]
+outputs: [Y]
+prompt: >
+  Build a model of a gene regulatory network that implements a logical NOT
+  gate. The input is species A and the output is species Y, so that Y = NOT A.
+  The inputs must be declared as boundary (constant) species, written with a
+  leading $ in Antimony (for example $A), because the test harness sets their
+  concentrations directly. Every output must be a floating species with an
+  explicit degradation reaction. Use kinetic parameters within realistic
+  ranges. Return only the Antimony model, in a single ```antimony code block.
+# Pravilnostna tabela je zgenerirana s scripts/gen_tasks.py (ne urejaj ročno).
+truth_table:
+  - {A: 0, Y: 1}
+  - {A: 1, Y: 0}
+canonical_solution: reference/not.ant
+simulation:
+  t_end: 50        # h -- dovolj dolgo za ustalitev vseh stopenj vezja
+  n_points: 200
+  input_high: 100       # nM -- logična 1 na vhodu
+  input_low: 0          # nM -- logična 0 na vhodu

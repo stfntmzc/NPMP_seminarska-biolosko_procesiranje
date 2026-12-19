@@ -1,0 +1,33 @@
+task_id: full_adder
+name: "Polni seštevalnik"
+difficulty: 3
+kind: combinational
+prompt_lang: en
+inputs:  [A, B, Cin]
+outputs: [S, Cout]
+prompt: >
+  Build a model of a gene regulatory network that implements a full adder. The
+  inputs are species A, B and Cin, and the outputs are species S (the sum) and
+  Cout (the carry out), so that S = A XOR B XOR Cin and Cout = (A AND B) OR (A
+  AND Cin) OR (B AND Cin). The inputs must be declared as boundary (constant)
+  species, written with a leading $ in Antimony (for example $A), because the
+  test harness sets their concentrations directly. Every output must be a
+  floating species with an explicit degradation reaction. Use kinetic
+  parameters within realistic ranges. Return only the Antimony model, in a
+  single ```antimony code block.
+# Pravilnostna tabela je zgenerirana s scripts/gen_tasks.py (ne urejaj ročno).
+truth_table:
+  - {A: 0, B: 0, Cin: 0, S: 0, Cout: 0}
+  - {A: 0, B: 0, Cin: 1, S: 1, Cout: 0}
+  - {A: 0, B: 1, Cin: 0, S: 1, Cout: 0}
+  - {A: 0, B: 1, Cin: 1, S: 0, Cout: 1}
+  - {A: 1, B: 0, Cin: 0, S: 1, Cout: 0}
+  - {A: 1, B: 0, Cin: 1, S: 0, Cout: 1}
+  - {A: 1, B: 1, Cin: 0, S: 0, Cout: 1}
+  - {A: 1, B: 1, Cin: 1, S: 1, Cout: 1}
+canonical_solution: reference/full_adder.ant
+simulation:
+  t_end: 50        # h -- dovolj dolgo za ustalitev vseh stopenj vezja
+  n_points: 200
+  input_high: 100       # nM -- logična 1 na vhodu
+  input_low: 0          # nM -- logična 0 na vhodu

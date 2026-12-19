@@ -1,0 +1,36 @@
+task_id: sr_latch
+name: "Pomnilna celica SR"
+difficulty: 5
+kind: sequential
+prompt_lang: en
+inputs:  [S, R]
+outputs: [Q]
+prompt: >
+  Build a model of a gene regulatory network that implements an SR latch (set-
+  reset memory cell) built from two cross-coupled NOR gates. Inputs are
+  species S (set) and R (reset); the output is species Q. Driving S high must
+  set Q high, driving R high must set Q low, and when both S and R are low the
+  circuit must hold its previous value of Q indefinitely. The initial state of
+  the latch must be Q low. The inputs must be declared as boundary (constant)
+  species, written with a leading $ in Antimony (for example $A), because the
+  test harness sets their concentrations directly. Every output must be a
+  floating species with an explicit degradation reaction. Use kinetic
+  parameters within realistic ranges. Return only the Antimony model, in a
+  single ```antimony code block.
+# Sekvenčno vezje: ogrodje stanja med koraki NE ponastavlja, ampak simulacijo
+# nadaljuje iz zadnjega stanja. Vsak korak traja step_t enot časa, pričakovana
+# vrednost izhoda se preveri ob koncu koraka. Zaporedje preveri oba prehoda in
+# oba načina pomnjenja -- to je tisto, česar pravilnostna tabela ne zajame.
+sequence:
+  - {S: 1, R: 0, Q: 1}   # postavi
+  - {S: 0, R: 0, Q: 1}   # pomnjenje visoke vrednosti
+  - {S: 0, R: 1, Q: 0}   # ponastavi
+  - {S: 0, R: 0, Q: 0}   # pomnjenje nizke vrednosti
+  - {S: 1, R: 0, Q: 1}   # ponovna postavitev
+  - {S: 0, R: 0, Q: 1}   # pomnjenje visoke vrednosti
+canonical_solution: reference/sr_latch.ant
+simulation:
+  step_t: 50            # h -- trajanje enega koraka zaporedja
+  n_points: 200
+  input_high: 100       # nM
+  input_low: 0          # nM

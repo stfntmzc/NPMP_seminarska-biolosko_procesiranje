@@ -1,0 +1,45 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- virtualno okolje ---
+# Okolje se obnovi iz pyproject.toml, zato ga ne verzioniramo.
+.venv/
+venv/
+env/
+
+# --- skrivnosti ---
+# .env vsebuje API ključe za jezikovne modele in NE sme v repozitorij.
+# Predloga .env.example (samo imena spremenljivk, brez vrednosti) je nasprotno
+# del repozitorija, zato jo iz vzorca .env.* izvzamemo.
+.env
+.env.*
+!.env.example
+
+# --- rezultati tekov ---
+# POZOR: runs/ je namenoma NE izključimo. Surovi odgovori modelov in izmerjene
+# metrike so dokaz ponovljivosti rezultatov iz poročila -- brez njih rezultatov
+# ni mogoče preveriti, navodila pa ob oddaji zahtevajo kodo z navodili za
+# ponovitev vseh rezultatov. Gre za navaden JSON, torej majhne datoteke.
+# Izključimo samo predpomnilnik odgovorov, ki ga je mogoče kadarkoli zavreči.
+runs/_cache/
+
+# Iz istega razloga je v repozitoriju tudi benchmark.jsonl, čeprav ga zgenerira
+# scripts/export_jsonl.py -- je končni izdelek naloge ("ponovno uporabljiv nabor").
+
+# --- začasne datoteke ---
+*.log
+*.tmp
+scratch/
+
+# --- operacijski sistem in urejevalniki ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

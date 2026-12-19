@@ -1,0 +1,58 @@
+task_id: adder2bit
+name: "2-bitni seštevalnik"
+difficulty: 4
+kind: combinational
+prompt_lang: en
+inputs:  [A1, A0, B1, B0, Cin]
+outputs: [S1, S0, Cout]
+prompt: >
+  Build a model of a gene regulatory network that implements a 2-bit ripple-
+  carry adder. It adds the two-bit number (A1 A0) and the two-bit number (B1
+  B0) together with the carry-in Cin, where A1 and B1 are the most significant
+  bits. The inputs are species A1, A0, B1, B0 and Cin, and the outputs are
+  species S1 and S0 (the two-bit sum) and Cout (the carry out). The inputs
+  must be declared as boundary (constant) species, written with a leading $ in
+  Antimony (for example $A), because the test harness sets their
+  concentrations directly. Every output must be a floating species with an
+  explicit degradation reaction. Use kinetic parameters within realistic
+  ranges. Return only the Antimony model, in a single ```antimony code block.
+# Pravilnostna tabela je zgenerirana s scripts/gen_tasks.py (ne urejaj ročno).
+truth_table:
+  - {A1: 0, A0: 0, B1: 0, B0: 0, Cin: 0, S1: 0, S0: 0, Cout: 0}
+  - {A1: 0, A0: 0, B1: 0, B0: 0, Cin: 1, S1: 0, S0: 1, Cout: 0}
+  - {A1: 0, A0: 0, B1: 0, B0: 1, Cin: 0, S1: 0, S0: 1, Cout: 0}
+  - {A1: 0, A0: 0, B1: 0, B0: 1, Cin: 1, S1: 1, S0: 0, Cout: 0}
+  - {A1: 0, A0: 0, B1: 1, B0: 0, Cin: 0, S1: 1, S0: 0, Cout: 0}
+  - {A1: 0, A0: 0, B1: 1, B0: 0, Cin: 1, S1: 1, S0: 1, Cout: 0}
+  - {A1: 0, A0: 0, B1: 1, B0: 1, Cin: 0, S1: 1, S0: 1, Cout: 0}
+  - {A1: 0, A0: 0, B1: 1, B0: 1, Cin: 1, S1: 0, S0: 0, Cout: 1}
+  - {A1: 0, A0: 1, B1: 0, B0: 0, Cin: 0, S1: 0, S0: 1, Cout: 0}
+  - {A1: 0, A0: 1, B1: 0, B0: 0, Cin: 1, S1: 1, S0: 0, Cout: 0}
+  - {A1: 0, A0: 1, B1: 0, B0: 1, Cin: 0, S1: 1, S0: 0, Cout: 0}
+  - {A1: 0, A0: 1, B1: 0, B0: 1, Cin: 1, S1: 1, S0: 1, Cout: 0}
+  - {A1: 0, A0: 1, B1: 1, B0: 0, Cin: 0, S1: 1, S0: 1, Cout: 0}
+  - {A1: 0, A0: 1, B1: 1, B0: 0, Cin: 1, S1: 0, S0: 0, Cout: 1}
+  - {A1: 0, A0: 1, B1: 1, B0: 1, Cin: 0, S1: 0, S0: 0, Cout: 1}
+  - {A1: 0, A0: 1, B1: 1, B0: 1, Cin: 1, S1: 0, S0: 1, Cout: 1}
+  - {A1: 1, A0: 0, B1: 0, B0: 0, Cin: 0, S1: 1, S0: 0, Cout: 0}
+  - {A1: 1, A0: 0, B1: 0, B0: 0, Cin: 1, S1: 1, S0: 1, Cout: 0}
+  - {A1: 1, A0: 0, B1: 0, B0: 1, Cin: 0, S1: 1, S0: 1, Cout: 0}
+  - {A1: 1, A0: 0, B1: 0, B0: 1, Cin: 1, S1: 0, S0: 0, Cout: 1}
+  - {A1: 1, A0: 0, B1: 1, B0: 0, Cin: 0, S1: 0, S0: 0, Cout: 1}
+  - {A1: 1, A0: 0, B1: 1, B0: 0, Cin: 1, S1: 0, S0: 1, Cout: 1}
+  - {A1: 1, A0: 0, B1: 1, B0: 1, Cin: 0, S1: 0, S0: 1, Cout: 1}
+  - {A1: 1, A0: 0, B1: 1, B0: 1, Cin: 1, S1: 1, S0: 0, Cout: 1}
+  - {A1: 1, A0: 1, B1: 0, B0: 0, Cin: 0, S1: 1, S0: 1, Cout: 0}
+  - {A1: 1, A0: 1, B1: 0, B0: 0, Cin: 1, S1: 0, S0: 0, Cout: 1}
+  - {A1: 1, A0: 1, B1: 0, B0: 1, Cin: 0, S1: 0, S0: 0, Cout: 1}
+  - {A1: 1, A0: 1, B1: 0, B0: 1, Cin: 1, S1: 0, S0: 1, Cout: 1}
+  - {A1: 1, A0: 1, B1: 1, B0: 0, Cin: 0, S1: 0, S0: 1, Cout: 1}
+  - {A1: 1, A0: 1, B1: 1, B0: 0, Cin: 1, S1: 1, S0: 0, Cout: 1}
+  - {A1: 1, A0: 1, B1: 1, B0: 1, Cin: 0, S1: 1, S0: 0, Cout: 1}
+  - {A1: 1, A0: 1, B1: 1, B0: 1, Cin: 1, S1: 1, S0: 1, Cout: 1}
+canonical_solution: reference/adder2bit.ant
+simulation:
+  t_end: 80        # h -- dovolj dolgo za ustalitev vseh stopenj vezja
+  n_points: 200
+  input_high: 100       # nM -- logična 1 na vhodu
+  input_low: 0          # nM -- logična 0 na vhodu
