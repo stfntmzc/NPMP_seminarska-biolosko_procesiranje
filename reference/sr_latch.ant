@@ -1,0 +1,20 @@
+model sr_latch()
+
+    species $S = 0;
+    species $R = 0;
+
+    species Q  = 0;      // zacetno stanje: Q nizek
+    species Qb = 100;    // komplement mora biti visok, sicer vezje ni v stabilni tocki
+
+    alpha = 50; 
+    Kd = 20; 
+    nH = 2; 
+    delta = 0.5;
+
+    Q_prod: -> Q; alpha * (Kd^nH/(Kd^nH + R^nH)) * (Kd^nH/(Kd^nH + Qb^nH));
+    Q_deg:  Q -> ; delta * Q;
+
+    Qb_prod: -> Qb; alpha * (Kd^nH/(Kd^nH + S^nH)) * (Kd^nH/(Kd^nH + Q^nH));
+    Qb_deg:  Qb -> ; delta * Qb;
+
+end

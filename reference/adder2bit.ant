@@ -1,0 +1,80 @@
+model adder2bit()
+
+    species $A1  = 0;
+    species $A0  = 0;
+    species $B1  = 0;
+    species $B0  = 0;
+    species $Cin = 0;
+
+    // --- prvi polni sestevalnik (bit 0) ---
+    species NA0  = 0;
+    species NB0  = 0;
+    species X0   = 0;
+    species NX0  = 0;
+    species NCi  = 0;
+    species AB0  = 0;
+    species X0Ci = 0;
+    species S0   = 0;
+    species C1   = 0;
+
+    // --- drugi polni sestevalnik (bit 1) ---
+    species NA1  = 0;
+    species NB1  = 0;
+    species X1   = 0;
+    species NX1  = 0;
+    species NC1  = 0;
+    species AB1  = 0;
+    species X1C1 = 0;
+    species S1   = 0;
+    species Cout = 0;
+
+    alpha = 50;    // nM/h
+    Kd    = 20;    // nM
+    nH    = 2;
+    delta = 0.5;   // 1/h
+
+    // ============ FA0: A0 + B0 + Cin ============
+    NA0_prod: -> NA0; alpha * Kd^nH/(Kd^nH + A0^nH);    NA0_deg: NA0 -> ; delta*NA0;
+    NB0_prod: -> NB0; alpha * Kd^nH/(Kd^nH + B0^nH);    NB0_deg: NB0 -> ; delta*NB0;
+
+    X0_prod: -> X0; alpha * ( (A0^nH/(Kd^nH + A0^nH))*(NB0^nH/(Kd^nH + NB0^nH)) + (B0^nH/(Kd^nH + B0^nH))*(NA0^nH/(Kd^nH + NA0^nH)) );
+    X0_deg:  X0 -> ; delta*X0;
+
+    NX0_prod: -> NX0; alpha * Kd^nH/(Kd^nH + X0^nH);    NX0_deg: NX0 -> ; delta*NX0;
+    NCi_prod: -> NCi; alpha * Kd^nH/(Kd^nH + Cin^nH);   NCi_deg: NCi -> ; delta*NCi;
+
+    S0_prod: -> S0; alpha * ( (X0^nH/(Kd^nH + X0^nH))*(NCi^nH/(Kd^nH + NCi^nH)) + (Cin^nH/(Kd^nH + Cin^nH))*(NX0^nH/(Kd^nH + NX0^nH)) );
+    S0_deg:  S0 -> ; delta*S0;
+
+    AB0_prod: -> AB0; alpha * (A0^nH/(Kd^nH + A0^nH)) * (B0^nH/(Kd^nH + B0^nH));
+    AB0_deg:  AB0 -> ; delta*AB0;
+
+    X0Ci_prod: -> X0Ci; alpha * (X0^nH/(Kd^nH + X0^nH)) * (Cin^nH/(Kd^nH + Cin^nH));
+    X0Ci_deg:  X0Ci -> ; delta*X0Ci;
+
+    C1_prod: -> C1; alpha * ( 1 - (Kd^nH/(Kd^nH + AB0^nH)) * (Kd^nH/(Kd^nH + X0Ci^nH)) );
+    C1_deg:  C1 -> ; delta*C1;
+
+    // ============ FA1: A1 + B1 + C1 ============
+    NA1_prod: -> NA1; alpha * Kd^nH/(Kd^nH + A1^nH);    NA1_deg: NA1 -> ; delta*NA1;
+    NB1_prod: -> NB1; alpha * Kd^nH/(Kd^nH + B1^nH);    NB1_deg: NB1 -> ; delta*NB1;
+
+    X1_prod: -> X1; alpha * ( (A1^nH/(Kd^nH + A1^nH))*(NB1^nH/(Kd^nH + NB1^nH)) + (B1^nH/(Kd^nH + B1^nH))*(NA1^nH/(Kd^nH + NA1^nH)) );
+    X1_deg:  X1 -> ; delta*X1;
+
+    NX1_prod: -> NX1; alpha * Kd^nH/(Kd^nH + X1^nH);    NX1_deg: NX1 -> ; delta*NX1;
+    NC1_prod: -> NC1; alpha * Kd^nH/(Kd^nH + C1^nH);    NC1_deg: NC1 -> ; delta*NC1;
+
+    S1_prod: -> S1; alpha * ( (X1^nH/(Kd^nH + X1^nH))*(NC1^nH/(Kd^nH + NC1^nH)) + (C1^nH/(Kd^nH + C1^nH))*(NX1^nH/(Kd^nH + NX1^nH)) );
+    S1_deg:  S1 -> ; delta*S1;
+
+    AB1_prod: -> AB1; alpha * (A1^nH/(Kd^nH + A1^nH)) * (B1^nH/(Kd^nH + B1^nH));
+    AB1_deg:  AB1 -> ; delta*AB1;
+
+    X1C1_prod: -> X1C1; alpha * (X1^nH/(Kd^nH + X1^nH)) * (C1^nH/(Kd^nH + C1^nH));
+    X1C1_deg:  X1C1 -> ; delta*X1C1;
+
+    Cout_prod: -> Cout; alpha * ( 1 - (Kd^nH/(Kd^nH + AB1^nH)) * (Kd^nH/(Kd^nH + X1C1^nH)) );
+    Cout_deg:  Cout -> ; delta*Cout;
+
+end

@@ -1,0 +1,24 @@
+model xor_gate()
+
+    species $A = 0;
+    species $B = 0;
+    species NA = 0;  // NOT A
+    species NB = 0;  // NOT B
+
+    species Y = 0; 
+
+    alpha = 50;
+    Kd = 20;
+    nH = 2;
+    delta = 0.5;
+
+    NA_prod: -> NA; alpha * Kd^nH/(Kd^nH + A^nH);
+    NA_deg:  NA -> ; delta * NA;
+
+    NB_prod: -> NB; alpha * Kd^nH/(Kd^nH + B^nH);
+    NB_deg:  NB -> ; delta * NB;
+
+    Y_prod: -> Y; alpha * ( (A^nH/(Kd^nH + A^nH))*(NB^nH/(Kd^nH + NB^nH)) + (B^nH/(Kd^nH + B^nH))*(NA^nH/(Kd^nH + NA^nH)) );
+    Y_deg:  Y -> ; delta * Y;
+
+end

@@ -1,0 +1,44 @@
+model full_adder()
+
+    species $A   = 0;
+    species $B   = 0;
+    species $Cin = 0;
+
+    species NA = 0;  species NB = 0;
+    species X  = 0;  species NX = 0;  species NC = 0;
+    species AB = 0;  species XC = 0;
+    species S    = 0;
+    species Cout = 0;
+
+    alpha = 50; 
+    Kd = 20; 
+    nH = 2; 
+    delta = 0.5;
+
+    // --- inverterja vhodov ---
+    NA_prod: -> NA; alpha * Kd^nH/(Kd^nH + A^nH);     NA_deg: NA -> ; delta*NA;
+    NB_prod: -> NB; alpha * Kd^nH/(Kd^nH + B^nH);     NB_deg: NB -> ; delta*NB;
+
+    // --- X = A XOR B  (isti vzorec kot v xor.ant) ---
+    X_prod: -> X; alpha * ( (A^nH/(Kd^nH + A^nH))*(NB^nH/(Kd^nH + NB^nH)) + (B^nH/(Kd^nH + B^nH))*(NA^nH/(Kd^nH + NA^nH)) );
+    X_deg:  X -> ; delta*X;
+
+    // --- inverterja za drugo stopnjo XOR ---
+    NX_prod: -> NX; alpha * Kd^nH/(Kd^nH + X^nH);     NX_deg: NX -> ; delta*NX;
+    NC_prod: -> NC; alpha * Kd^nH/(Kd^nH + Cin^nH);   NC_deg: NC -> ; delta*NC;
+
+    // --- S = X XOR Cin ---
+    S_prod: -> S; alpha * ( (X^nH/(Kd^nH + X^nH))*(NC^nH/(Kd^nH + NC^nH)) + (Cin^nH/(Kd^nH + Cin^nH))*(NX^nH/(Kd^nH + NX^nH)) );
+    S_deg:  S -> ; delta*S;
+
+    // --- prenos ---
+    AB_prod: -> AB; alpha * (A^nH/(Kd^nH + A^nH)) * (B^nH/(Kd^nH + B^nH));
+    AB_deg:  AB -> ; delta*AB;
+
+    XC_prod: -> XC; alpha * (X^nH/(Kd^nH + X^nH)) * (Cin^nH/(Kd^nH + Cin^nH));
+    XC_deg:  XC -> ; delta*XC;
+
+    Cout_prod: -> Cout; alpha * ( 1 - (Kd^nH/(Kd^nH + AB^nH)) * (Kd^nH/(Kd^nH + XC^nH)) );
+    Cout_deg:  Cout -> ; delta*Cout;
+
+end

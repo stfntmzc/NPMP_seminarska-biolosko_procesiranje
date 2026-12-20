@@ -1,0 +1,17 @@
+model not_gate()
+
+    // vhod: mejna zvrst, vrednost nastavlja ogrodje
+    species $A = 0;
+
+    // izhod: plavajoca zvrst z eksplicitno razgradnjo
+    species Y = 0;
+
+    alpha = 50;
+    Kd = 20;
+    nH = 2;
+    delta = 0.5;
+
+    Y_prod: -> Y; alpha * (Kd^nH / (Kd^nH + A^nH));
+    Y_deg: Y -> ; delta * Y;
+
+end
