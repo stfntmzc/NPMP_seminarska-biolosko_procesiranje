@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 model or_gate()
 
     // vhod: mejna zvrst, vrednost nastavlja ogrodje
@@ -15,3 +16,32 @@ model or_gate()
     Y_deg:  Y -> ; delta * Y;
 
 end
+=======
+// hillova aktivacija in represija
+function act(X, Kd, n)
+  (X/Kd)^n / (1 + (X/Kd)^n);
+end
+
+function rep(X, Kd, n)
+  1 / (1 + (X/Kd)^n);
+end
+
+model or_gate
+  // dve ločeni reakciji nad isto zvrstjo se seštejeta -- implicitni ALI.
+  -> Y; alpha * act(A, Kd, n);
+  -> Y; alpha * act(B, Kd, n);
+  -> Y; alpha0;
+  Y -> ; delta * Y;
+
+  species $A, $B;
+  A = 0; B = 0;
+  Y = 0;
+
+  // parametri (dodatek C: alpha 1e-1--50 nM/h, Kd 1e-2--250 nM, n 1--5, delta 1e-3--50 1/h)
+  alpha  = 50;     // nM/h  (največja hitrost tvorbe proteina)
+  alpha0 = 0.05;   // nM/h  (bazalna tvorba -- netesnjenje promotorja)
+  Kd     = 10;     // nM    (disociacijska konstanta)
+  n      = 3;      //       (Hillov koeficient)
+  delta  = 1;      // 1/h   (razgradnja proteina)
+end
+>>>>>>> e4e2e34fac7b22c8527e01b5306e87acd3117a45

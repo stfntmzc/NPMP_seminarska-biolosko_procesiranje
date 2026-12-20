@@ -1,17 +1,25 @@
-model and_gate()
+// hillova aktivacija in represija
+function act(X, Kd, n)
+  (X/Kd)^n / (1 + (X/Kd)^n);
+end
 
-    // vhod: mejna zvrst, vrednost nastavlja ogrodje
-    species $A = 0;
+function rep(X, Kd, n)
+  1 / (1 + (X/Kd)^n);
+end
 
-    // izhod: plavajoca zvrst z eksplicitno razgradnjo
-    species $B = 0;
+model and_gate
+  // produkt dveh aktivacij = logični IN (oba vhoda morata biti prisotna).
+  -> Y; alpha * act(A, Kd, n) * act(B, Kd, n) + alpha0;
+  Y -> ; delta * Y;
 
-    alpha = 50;
-    Kd = 20;
-    nH = 2;
-    delta = 0.5;
+  species $A, $B;
+  A = 0; B = 0;
+  Y = 0;
 
-    Y_prod: -> Y; alpha * (A^nH/(Kd^nH + A^nH)) * (B^nH/(Kd^nH + B^nH));
-    Y_deg:  Y -> ; delta * Y;
-
+  // parametri (Dodatek C: alpha 1e-1--50 nM/h, Kd 1e-2--250 nM, n 1--5, delta 1e-3--50 1/h)
+  alpha  = 50;     // nM/h  (največja hitrost tvorbe proteina)
+  alpha0 = 0.05;   // nM/h  (bazalna tvorba -- netesnjenje promotorja)
+  Kd     = 10;     // nM    (disociacijska konstanta)
+  n      = 3;      //       (Hillov koeficient)
+  delta  = 1;      // 1/h   (razgradnja proteina)
 end
